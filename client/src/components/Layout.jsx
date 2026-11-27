@@ -24,6 +24,7 @@ import TranslateWidget from './TranslateWidget.jsx';
 import { FrozenTransferNotice } from './FrozenTransferNotice.jsx';
 import {
   IconBank,
+  IconCard,
   IconChart,
   IconHistory,
   IconHome,
@@ -47,6 +48,7 @@ const CUSTOMER_PRIMARY = [
   // Statement, transfers in review and receipts are three lists behind one
   // destination, so they are one link rather than three competing ones.
   { to: '/transactions', label: 'Activity', icon: IconHistory },
+  { to: '/card', label: 'Card', icon: IconCard },
   { to: '/profile', label: 'Profile', icon: IconUser },
 ];
 

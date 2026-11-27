@@ -128,7 +128,7 @@ export default function DashboardPage() {
 
               <div className="mb-6">
                 <SectionTitle>Quick actions</SectionTitle>
-                <div className="tile-row">
+                <div className="tile-row tile-row--quick">
                   <Link className="tile" to="/card">
                     <span className="tile__icon">
                       <IconCard size={20} />
