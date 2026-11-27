@@ -14,6 +14,7 @@
     "seed": "node src/db/seed.js",
     "seed:admin": "node src/db/seed-admin.js",
     "migrate:data": "node src/db/migrate-legacy-data.js",
+    "purge:pii": "node src/db/purge-customer-pii.js",
     "test": "node --test --test-concurrency=1 \"test/*.test.js\""
   },
   "dependencies": {

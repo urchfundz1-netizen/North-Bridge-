@@ -596,7 +596,7 @@ describe('receipt issued on confirmation', () => {
     const again = await client.get(`/api/transfers/${transferId}/receipt`);
     assert.equal(
       again.body.receipt.payload.bank.name,
-      'Northbridge Bank',
+      'Northbridge',
       'a settled receipt keeps the bank name frozen into it',
     );
   });

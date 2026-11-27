@@ -61,14 +61,7 @@ describe('customer authentication', () => {
     const client = new ApiClient(baseUrl);
     const response = await client.post('/api/auth/register', {
       fullName: 'Weak Password',
-      dateOfBirth: '1990-01-01',
       email: 'weak@example.com',
-      phone: '+1 555 0111',
-      addressLine1: '1 Weak Street',
-      city: 'Town',
-      stateRegion: 'TS',
-      postalCode: '00000',
-      country: 'United States',
       accountType: 'checking',
       password: 'short',
       confirmPassword: 'short',
@@ -85,14 +78,7 @@ describe('customer authentication', () => {
     const client = new ApiClient(baseUrl);
     const response = await client.post('/api/auth/register', {
       fullName: 'Same Secret',
-      dateOfBirth: '1990-01-01',
       email: 'same@example.com',
-      phone: '+1 555 0112',
-      addressLine1: '1 Same Street',
-      city: 'Town',
-      stateRegion: 'TS',
-      postalCode: '00000',
-      country: 'United States',
       accountType: 'checking',
       password: '1234',
       confirmPassword: '1234',
@@ -114,14 +100,7 @@ describe('customer authentication', () => {
     const second = new ApiClient(baseUrl);
     const response = await second.post('/api/auth/register', {
       fullName: 'Impostor',
-      dateOfBirth: '1990-01-01',
       email: credentials.email,
-      phone: '+1 555 0113',
-      addressLine1: '1 Other Street',
-      city: 'Town',
-      stateRegion: 'TS',
-      postalCode: '00000',
-      country: 'United States',
       accountType: 'checking',
       password: 'AnotherPass#2024',
       confirmPassword: 'AnotherPass#2024',
@@ -411,14 +390,14 @@ describe('CSRF protection', () => {
     // the client's own valid token.
     const response = await client.patch(
       '/api/account/profile',
-      { phone: '+1 555 9999' },
+      { fullName: 'Changed Name' },
       { headers: { 'X-CSRF-Token': 'forged-token-value' }, withCsrf: false },
     );
 
     assert.equal(response.status, 403);
     assert.equal(
-      (await getCustomer(record.id)).phone,
-      '+1 555 0100',
+      (await getCustomer(record.id)).full_name,
+      record.fullName,
       'the profile must be unchanged',
     );
   });
@@ -435,7 +414,7 @@ describe('CSRF protection', () => {
     // Borrow the admin's token onto the customer session.
     const response = await customerClient.patch(
       '/api/account/profile',
-      { phone: '+1 555 8888' },
+      { fullName: 'Changed Name' },
       { headers: { 'X-CSRF-Token': adminCsrf }, withCsrf: false },
     );
 

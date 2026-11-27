@@ -10,7 +10,7 @@
  */
 
 const BASE = process.env.SMOKE_BASE ?? 'http://localhost:4000';
-const ADMIN_EMAIL = process.env.SMOKE_ADMIN_EMAIL ?? 'admin@northbridge.bank';
+const ADMIN_EMAIL = process.env.SMOKE_ADMIN_EMAIL ?? 'admin@northbridge.example';
 const ADMIN_PASSWORD = process.env.SMOKE_ADMIN_PASSWORD ?? 'ChangeMe_Admin#2024';
 
 let failures = 0;
@@ -89,14 +89,7 @@ function section(title) {
 const unique = Date.now();
 const CUSTOMER = {
   fullName: 'Smoke Test User',
-  dateOfBirth: '1991-04-12',
   email: `smoke-${unique}@northbridge.test`,
-  phone: '+1 555 0100 999',
-  addressLine1: '9 Verification Way',
-  city: 'Testville',
-  stateRegion: 'TS',
-  postalCode: '00001',
-  country: 'United States',
   accountType: 'checking',
   password: 'SmokeTestPass#2024',
   confirmPassword: 'SmokeTestPass#2024',

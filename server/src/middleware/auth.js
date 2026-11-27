@@ -89,9 +89,9 @@ export function requireActiveForTransfers(req, _res, next) {
   const { status } = req.auth.actor;
   if (status !== 'active') {
     const messages = {
-      locked: 'Your account is locked. Please contact Northbridge support.',
+      locked: 'Your account is locked. Please contact a Northbridge administrator.',
       frozen: 'Your account is frozen. Outgoing transfers are temporarily unavailable.',
-      disabled: 'Your account has been disabled. Please contact Northbridge support.',
+      disabled: 'Your account has been disabled. Please contact a Northbridge administrator.',
     };
     return next(forbidden(messages[status] ?? 'This account cannot make transfers.'));
   }
@@ -105,7 +105,7 @@ export function requireActiveForTransfers(req, _res, next) {
 export function requireUsableAccount(req, _res, next) {
   if (!req.auth) return next(unauthorized());
   if (req.auth.actor.status === 'disabled') {
-    return next(forbidden('Your account has been disabled. Please contact Northbridge support.'));
+    return next(forbidden('Your account has been disabled. Please contact a Northbridge administrator.'));
   }
   next();
 }

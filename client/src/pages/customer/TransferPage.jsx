@@ -176,10 +176,23 @@ export default function TransferPage() {
 
   const amount = useMemo(() => parseAmount(form.amount), [form.amount]);
 
+  const recipientDetailsValid = (() => {
+    if (form.transferType === 'local') {
+      return Boolean(form.recipientRoutingNumber.trim() || form.recipientCnaps.trim());
+    }
+    if (form.transferType === 'wire') {
+      return Boolean(form.recipientRoutingNumber.trim() && form.recipientSwiftBic.trim());
+    }
+    return Boolean(form.recipientCountry.trim());
+  })();
+
+  const validationDetails = quoteError?.details ?? submitError?.details ?? {};
+
   const step1Valid =
     form.recipientName.trim().length >= 2 &&
     form.recipientAccountNumber.replace(/\s/g, '').length >= 3 &&
-    Boolean(form.recipientBankId);
+    Boolean(form.recipientBankId) &&
+    recipientDetailsValid;
 
   const step2Valid =
     Boolean(amount) &&
@@ -301,7 +314,7 @@ export default function TransferPage() {
           <Alert tone="danger" title={`Account ${customer?.status ?? 'unavailable'}`}>
             {customer?.status === 'frozen'
               ? 'Your account is frozen, so outgoing transfers are paused. You can still view balances and history.'
-              : customer?.statusReason || 'Please contact Northbridge support.'}
+              : customer?.statusReason || 'Please contact a Northbridge administrator.'}
           </Alert>
         ) : null}
 
@@ -399,6 +412,7 @@ export default function TransferPage() {
                   options={banks.data?.banks?.map((bank) => ({ value: String(bank.id), label: bank.name })) ?? []}
                   placeholder={banks.loading ? 'Loading banks…' : 'Select a bank'}
                   disabled={autoFilled || banks.loading || !banks.data?.banks?.length}
+                  error={validationDetails.recipientBankId}
                   hint={
                     !banks.loading && banks.data?.banks?.length === 0
                       ? 'No bank currently supports this transfer type.'
@@ -415,6 +429,7 @@ export default function TransferPage() {
                   maxLength={20}
                   autoComplete="off"
                   disabled={autoFilled}
+                  error={validationDetails.recipientCnaps}
                 />
 
                 {selectedBank?.routingNumberLength ? (
@@ -422,10 +437,10 @@ export default function TransferPage() {
                     label="Destination code"
                     value={form.recipientRoutingNumber}
                     onChange={update('recipientRoutingNumber')}
-                    hint={`Enter the ${selectedBank.routingNumberLength}-digit code for this institution.`}
                     className="mono"
                     maxLength={34}
                     autoComplete="off"
+                    error={validationDetails.recipientRoutingNumber}
                   />
                 ) : null}
 
@@ -439,6 +454,7 @@ export default function TransferPage() {
                         className="mono"
                         maxLength={34}
                         autoComplete="off"
+                        error={validationDetails.recipientIban}
                       />
                     )}
                     <TextField
@@ -449,6 +465,7 @@ export default function TransferPage() {
                       maxLength={11}
                       autoComplete="off"
                       disabled={autoFilled}
+                      error={validationDetails.recipientSwiftBic}
                     />
                   </div>
                 ) : null}
@@ -462,6 +479,7 @@ export default function TransferPage() {
                     maxLength={80}
                     autoComplete="off"
                     disabled={autoFilled}
+                    error={validationDetails.recipientCountry}
                   />
                 ) : null}
               </div>
@@ -490,13 +508,14 @@ export default function TransferPage() {
                   placeholder="0.00"
                   hint={undefined}
                   error={
-                    form.amount && !step2Valid
+                    validationDetails.amount ??
+                    (form.amount && !step2Valid
                       ? amount
                         ? amount.cents < (banks.data?.rules?.minTransferCents ?? 100)
                           ? `The minimum transfer is ${formatCents(banks.data?.rules?.minTransferCents ?? 100)}.`
                           : `The maximum transfer is ${formatCents(banks.data?.rules?.maxTransferCents ?? 50_000_000)}.`
                         : 'Enter a valid amount, for example 1250.00.'
-                      : undefined
+                      : undefined)
                   }
                 />
 

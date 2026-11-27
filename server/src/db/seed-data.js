@@ -25,13 +25,13 @@ export const DEFAULT_SETTINGS = {
   transfer_fee_cents: String(config.banking.transferFeeCents),
   min_transfer_cents: String(config.banking.minTransferCents),
   max_transfer_cents: String(config.banking.maxTransferCents),
-  bank_name: 'Northbridge Bank',
-  support_email: 'support@northbridge.bank',
-  support_phone: '+1 (800) 555-0142',
+  bank_name: 'Northbridge',
+  support_email: 'support@northbridge.example',
+  support_phone: '+1 (555) 010-0142',
 };
 
 export const STARTER_BANKS = [
-  { name: 'Northbridge Bank', code: 'NBBK', country: 'United States', routing: 9, local: 1, intl: 1, wire: 1 },
+  { name: 'Northbridge', code: 'NBBK', country: 'United States', routing: 9, local: 1, intl: 1, wire: 1 },
   { name: 'Meridian Trust Bank', code: 'MRDT', country: 'United States', routing: 9, local: 1, intl: 1, wire: 1 },
   { name: 'Atlas Federal Savings', code: 'ATLS', country: 'United States', routing: 9, local: 1, intl: 1, wire: 1 },
   { name: 'Harborview Credit Union', code: 'HVCU', country: 'United States', routing: 9, local: 1, intl: 0, wire: 0 },

@@ -74,15 +74,7 @@ export async function registerCustomer(input, request) {
       txnSet(txn, C.customers, id, {
         account_number: accountNumber,
         full_name: input.fullName,
-        date_of_birth: input.dateOfBirth,
         email,
-        phone: input.phone,
-        address_line1: input.addressLine1,
-        address_line2: input.addressLine2 ?? null,
-        city: input.city,
-        state_region: input.stateRegion,
-        postal_code: input.postalCode,
-        country: input.country ?? 'United States',
         account_type: input.accountType,
         password_hash: passwordHash,
         transfer_pin_hash: transferPinHash,
@@ -223,16 +215,7 @@ async function bumpLoginFailure(customer) {
 /* Self-service profile                                                       */
 /* -------------------------------------------------------------------------- */
 
-const SELF_EDITABLE_FIELDS = [
-  ['full_name', 'fullName'],
-  ['phone', 'phone'],
-  ['address_line1', 'addressLine1'],
-  ['address_line2', 'addressLine2'],
-  ['city', 'city'],
-  ['state_region', 'stateRegion'],
-  ['postal_code', 'postalCode'],
-  ['country', 'country'],
-];
+const SELF_EDITABLE_FIELDS = [['full_name', 'fullName']];
 
 export async function updateOwnProfile(customerId, input, request) {
   const before = await getById(C.customers, customerId);
@@ -379,7 +362,7 @@ export async function listCustomers({ search, status, accountType, limit = 25, o
     if (search) {
       const needle = String(search).toLowerCase();
       rows = rows.filter((row) =>
-        [row.full_name, row.email, row.account_number, row.phone]
+        [row.full_name, row.email, row.account_number]
           .filter(Boolean)
           .some((value) => String(value).toLowerCase().includes(needle)),
       );
@@ -451,15 +434,7 @@ export async function customerDetail(id) {
 
 const ADMIN_EDITABLE = [
   ['full_name', 'fullName'],
-  ['date_of_birth', 'dateOfBirth'],
   ['email', 'email'],
-  ['phone', 'phone'],
-  ['address_line1', 'addressLine1'],
-  ['address_line2', 'addressLine2'],
-  ['city', 'city'],
-  ['state_region', 'stateRegion'],
-  ['postal_code', 'postalCode'],
-  ['country', 'country'],
   ['account_type', 'accountType'],
 ];
 

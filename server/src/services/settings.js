@@ -69,8 +69,8 @@ export function bankingRules() {
     transferFeeCents: Number(getSetting('transfer_fee_cents', 150)),
     minTransferCents: Number(getSetting('min_transfer_cents', 100)),
     maxTransferCents: Number(getSetting('max_transfer_cents', 50_000_000)),
-    bankName: getSetting('bank_name', 'Northbridge Bank'),
-    supportEmail: getSetting('support_email', 'support@northbridge.bank'),
-    supportPhone: getSetting('support_phone', '+1 (800) 555-0142'),
+    bankName: getSetting('bank_name', 'Northbridge'),
+    supportEmail: getSetting('support_email', 'support@northbridge.example'),
+    supportPhone: getSetting('support_phone', '+1 (555) 010-0142'),
   };
 }

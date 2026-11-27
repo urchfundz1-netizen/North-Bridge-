@@ -256,10 +256,6 @@ export default function RegisterPage() {
               Create account
             </Button>
 
-            <p className="text-xs subtle mt-3 text-center">
-              Your password and transfer PIN are hashed separately. Neither is ever sent back to your
-              browser.
-            </p>
           </form>
 
           <p className="text-sm muted mt-6 text-center">

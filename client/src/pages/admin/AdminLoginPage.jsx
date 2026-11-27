@@ -69,7 +69,7 @@ export default function AdminLoginPage() {
                 setForm((prev) => ({ ...prev, email: event.target.value }));
               }}
               error={fieldErrors.email}
-              placeholder="admin@northbridge.bank"
+              placeholder="admin@northbridge.example"
               icon={IconMail}
               autoFocus
             />

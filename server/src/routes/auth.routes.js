@@ -44,10 +44,10 @@ const LOGIN_WINDOW_MS = 15 * 60_000;
 /** Human-readable reason per authentication outcome. */
 const LOGIN_MESSAGES = {
   invalid_credentials: 'We could not match that email address and password.',
-  locked: 'Your account is locked. Please contact Northbridge support to restore access.',
+  locked: 'Your account is locked. Please contact a Northbridge administrator to restore demo access.',
   temporarily_locked:
     'Too many failed sign-in attempts. Please wait 15 minutes before trying again.',
-  disabled: 'This account has been disabled. Please contact Northbridge support.',
+  disabled: 'This account has been disabled. Please contact a Northbridge administrator.',
 };
 
 /* -------------------------------------------------------------------------- */

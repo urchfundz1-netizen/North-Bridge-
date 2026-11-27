@@ -149,7 +149,7 @@ async function request(method, path, { body, signal, headers: extraHeaders } = {
     throw new ApiError({
       status: 0,
       code: 'network_error',
-      message: 'Unable to reach Northbridge Bank. Check your connection and try again.',
+      message: 'Unable to reach Northbridge. Check your connection and try again.',
     });
   }
 

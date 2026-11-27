@@ -102,7 +102,7 @@ export function ReceiptPrinter({ receipt, open, onClose }) {
   if (!open || !payload) return null;
 
   const amount = payload.amounts?.totalDebitFormatted ?? '—';
-  const bankName = payload.bank?.name ?? 'Northbridge Bank';
+  const bankName = payload.bank?.name ?? 'Northbridge';
 
   return createPortal(
     <div className="receipt-printer-portal">
@@ -230,7 +230,7 @@ function PaperContent({ payload }) {
   return (
     <div className="paper">
       <header className="paper__center">
-        <h2 className="paper__title">{bank.name ?? 'Northbridge Bank'}</h2>
+        <h2 className="paper__title">{bank.name ?? 'Northbridge'}</h2>
         <p className="paper__sub">TRANSFER RECEIPT</p>
       </header>
 
@@ -378,7 +378,7 @@ function receiptSheetHtml(payload, receipt) {
     <div class="sheet">
       <div class="paper">
         <header class="center">
-          <h1 class="title">${escapeHtml(bank.name ?? 'Northbridge Bank')}</h1>
+          <h1 class="title">${escapeHtml(bank.name ?? 'Northbridge')}</h1>
           <p class="sub">TRANSFER RECEIPT</p>
         </header>
         <hr class="rule">

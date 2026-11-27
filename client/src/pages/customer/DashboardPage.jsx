@@ -74,7 +74,7 @@ export default function DashboardPage() {
 
         {isBlocked ? (
           <Alert tone="danger" title={`Your account is ${customer.status}`}>
-            {customer.statusReason || 'Contact Northbridge support to restore access.'}
+            {customer.statusReason || 'Contact a Northbridge administrator to restore demo access.'}
           </Alert>
         ) : null}
 
@@ -128,18 +128,18 @@ export default function DashboardPage() {
 
               <div className="mb-6">
                 <SectionTitle>Quick actions</SectionTitle>
-                <div className="tile-row tile-row--three">
+                <div className="tile-row">
+                  <Link className="tile" to="/card">
+                    <span className="tile__icon">
+                      <IconCard size={20} />
+                    </span>
+                    <span>Card</span>
+                  </Link>
                   <Link className="tile" to="/pay-bills">
                     <span className="tile__icon">
                       <IconBill size={20} />
                     </span>
                     <span>Pay bills</span>
-                  </Link>
-                  <Link className="tile" to="/link-card">
-                    <span className="tile__icon">
-                      <IconCard size={20} />
-                    </span>
-                    <span>Link Card</span>
                   </Link>
                   <Link className="tile" to="/transactions">
                     <span className="tile__icon">
@@ -269,7 +269,7 @@ export default function DashboardPage() {
                               ))}
                             </div>
                             <p className="text-xs subtle mt-4">
-                              Funds leave your account only once Northbridge approves the transfer. You
+                              Demo funds leave your account only once an administrator approves the transfer. You
                               can withdraw a pending transfer at any time before then.
                             </p>
                           </>
@@ -324,13 +324,6 @@ export default function DashboardPage() {
                       <Link to="/security">freeze your account</Link> at any time.
                     </p>
                   </Card>
-
-                  {!summary.data.recentTransactions.length ? (
-                    <Alert tone="info" title="Waiting on funding">
-                      This platform does not self-fund accounts. Ask a Northbridge administrator to
-                      credit your account to start transferring.
-                    </Alert>
-                  ) : null}
 
                   {customer.transferPinLockedUntil ? (
                     <Alert tone="warning" title="Transfer PIN temporarily locked">

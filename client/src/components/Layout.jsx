@@ -24,7 +24,6 @@ import TranslateWidget from './TranslateWidget.jsx';
 import { FrozenTransferNotice } from './FrozenTransferNotice.jsx';
 import {
   IconBank,
-  IconCard,
   IconChart,
   IconHistory,
   IconHome,
@@ -48,7 +47,6 @@ const CUSTOMER_PRIMARY = [
   // Statement, transfers in review and receipts are three lists behind one
   // destination, so they are one link rather than three competing ones.
   { to: '/transactions', label: 'Activity', icon: IconHistory },
-  { to: '/link-card', label: 'Card', icon: IconCard },
   { to: '/profile', label: 'Profile', icon: IconUser },
 ];
 
@@ -155,11 +153,9 @@ function Header({ variant = 'customer', links = [] }) {
           </span>
           <span className="brand__text">
             <span className="brand__name">Northbridge</span>
-            <span className="brand__tag">{isAdmin ? 'Admin Console' : 'Personal Banking'}</span>
+            {isAdmin ? <span className="brand__tag">Admin Console</span> : null}
           </span>
         </NavLink>
-
-        <span className="header-badge">{isAdmin ? 'Staff only' : 'Secure banking'}</span>
 
         <nav className="site-nav" aria-label="Primary">
           {links.map((link) => (
@@ -407,7 +403,6 @@ export function PublicHeader({ minimal = false }) {
           </span>
           <span className="brand__text">
             <span className="brand__name">Northbridge</span>
-            <span className="brand__tag">Personal Banking</span>
           </span>
         </NavLink>
 
@@ -419,97 +414,23 @@ export function PublicHeader({ minimal = false }) {
             </NavLink>
           </div>
         ) : (
-          <>
-            <nav className="site-nav" aria-label="Primary">
-              <a className="site-nav__link" href="#features">
-                Features
-              </a>
-              <a className="site-nav__link" href="#security">
-                Security
-              </a>
-              <a className="site-nav__link" href="#support">
-                Support
-              </a>
-            </nav>
-            <div className="site-header__actions">
-              <TranslateWidget />
-              <NavLink to="/login" className="btn btn--sm btn--onDark site-header__signin">
-                Sign in
-              </NavLink>
-              <NavLink to="/register" className="btn btn--sm btn--accent site-header__cta">
-                Open an account
-              </NavLink>
-            </div>
-          </>
+          <div className="site-header__actions">
+            <TranslateWidget />
+            <NavLink to="/login" className="btn btn--sm btn--onDark site-header__signin">
+              Sign in
+            </NavLink>
+            <NavLink to="/register" className="btn btn--sm btn--accent site-header__cta">
+              Open an account
+            </NavLink>
+          </div>
         )}
       </div>
     </header>
   );
 }
 
-export function PublicFooter() {
-  return (
-    <footer className="site-footer" id="support">
-      <div className="container">
-        <div className="row wrap gap-6" style={{ justifyContent: 'space-between' }}>
-          <div>
-            <div className="row gap-3">
-              <span className="brand__mark brand__mark--animated" aria-hidden="true">
-                <IconBank size={18} />
-              </span>
-              <span className="brand__name" style={{ color: 'var(--white)' }}>
-                Northbridge Bank
-              </span>
-            </div>
-            <p className="text-sm mt-2" style={{ color: 'rgba(255,255,255,0.7)', maxWidth: '38ch' }}>
-              Personal accounts, transfers and receipts, all in one place.
-            </p>
-          </div>
-
-          <div className="row wrap gap-6">
-            <div>
-              <div className="datalist__label" style={{ color: 'rgba(255,255,255,0.55)' }}>
-                Customer
-              </div>
-              <ul className="mt-2 stack gap-2 text-sm">
-                <li>
-                  <NavLink to="/register" style={{ color: 'rgba(255,255,255,0.82)' }}>
-                    Open an account
-                  </NavLink>
-                </li>
-                <li>
-                  <NavLink to="/login" style={{ color: 'rgba(255,255,255,0.82)' }}>
-                    Sign in
-                  </NavLink>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <div className="datalist__label" style={{ color: 'rgba(255,255,255,0.55)' }}>
-                Staff
-              </div>
-              <ul className="mt-2 stack gap-2 text-sm">
-                <li>
-                  <NavLink to="/admin/login" style={{ color: 'rgba(255,255,255,0.82)' }}>
-                    Admin console
-                  </NavLink>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <hr className="divider mt-6" style={{ background: 'rgba(255,255,255,0.14)' }} />
-        <p className="text-xs mt-4" style={{ color: 'rgba(255,255,255,0.55)' }}>
-          &copy; {new Date().getFullYear()} Northbridge Bank.
-        </p>
-      </div>
-    </footer>
-  );
-}
-
 /** Full-screen loading state used while the session probe runs. */
-export function BootScreen({ label = 'Loading Northbridge Bank' }) {
+export function BootScreen({ label = 'Loading Northbridge' }) {
   return (
     <div className="app-shell">
       <div className="loading-block" style={{ minHeight: '100vh' }} role="status" aria-live="polite">

@@ -37,7 +37,7 @@ export function Receipt({ receipt, actions = true, className = '' }) {
       <header className="receipt__head">
         <div>
           <div className="text-xs uppercase" style={{ letterSpacing: '0.1em', opacity: 0.8, fontWeight: 700 }}>
-            {payload.bank?.name ?? 'Northbridge Bank'}
+            {payload.bank?.name ?? 'Northbridge'}
           </div>
           <div className="text-xl mt-1" style={{ fontWeight: 700 }}>
             Transfer Receipt

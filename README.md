@@ -1,4 +1,4 @@
-# Northbridge Bank
+# Northbridge
 
 Full-stack online banking platform: a customer portal (transfers, receipts, security settings) and an administrator panel (customer onboarding, transfer approvals, audit log, system settings), backed by a double-entry ledger.
 
@@ -33,7 +33,7 @@ npm run seed:admin          # creates the bootstrap administrator
 npm run dev                 # server on :4000, client on :5173
 ```
 
-Sign in at `http://localhost:5173/admin` with `ADMIN_EMAIL` / `ADMIN_PASSWORD` from `.env` (defaults: `admin@northbridge.bank` / `ChangeMe_Admin#2024` — change them).
+Sign in at `http://localhost:5173/admin` with `ADMIN_EMAIL` / `ADMIN_PASSWORD` from `.env` (defaults: `admin@northbridge.example` / `ChangeMe_Admin#2024` — change them).
 
 ## Scripts
 
@@ -47,6 +47,7 @@ Sign in at `http://localhost:5173/admin` with `ADMIN_EMAIL` / `ADMIN_PASSWORD` f
 | `npm run migrate`       | Idempotent schema migration + reference seed                     |
 | `npm run seed`          | Top up settings and bank catalogue (safe to re-run)              |
 | `npm run seed:admin`    | Create/refresh the bootstrap administrator                       |
+| `npm run purge:pii`     | Report legacy customer PII; append `-- --yes` to delete it       |
 | `npm test`              | Server test suite against the Firestore emulator (72 tests)      |
 | `npm run test:unit`     | Same tests, against emulators you have already started           |
 | `npm run lint`          | ESLint across server, client and scripts                         |
@@ -54,6 +55,8 @@ Sign in at `http://localhost:5173/admin` with `ADMIN_EMAIL` / `ADMIN_PASSWORD` f
 | `npm run check:svg`     | Validate the bank illustration SVG                               |
 
 `npm run smoke` expects the API at `http://localhost:4000` with seeded admin credentials; override with `SMOKE_BASE`, `SMOKE_ADMIN_EMAIL`, `SMOKE_ADMIN_PASSWORD`.
+
+`npm run purge:pii` only reports the legacy date-of-birth, phone and address fields it finds in customer documents. Re-run it with `-- --yes` to delete them; the deletion is batched and verified afterwards.
 
 ## Project layout
 

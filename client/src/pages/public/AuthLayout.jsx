@@ -27,10 +27,7 @@ export function AuthLayout({ title, subtitle, children, footer, variant, avatar:
               branded without a paragraph of marketing copy. */}
           <div className="auth-brand" aria-hidden="true">
             <span className="brand__mark">NB</span>
-            <span className="auth-brand__name">
-              Northbridge
-              <span className="auth-brand__tag">Personal Banking</span>
-            </span>
+            <span className="auth-brand__name">Northbridge</span>
           </div>
 
           <div className="auth-card">
@@ -51,14 +48,14 @@ export function AuthLayout({ title, subtitle, children, footer, variant, avatar:
         <aside className="auth-aside">
           <div className="auth-aside__brand">
             <img className="auth-aside__mark" src="/favicon.svg" alt="" width="44" height="44" />
-            <span className="auth-aside__wordmark">NorthBridge Bank</span>
+            <span className="auth-aside__wordmark">Northbridge</span>
           </div>
 
           <div className="auth-aside__figure">
             <img
               className="auth-aside__image"
               src="/bank-head-office.svg"
-              alt="The NorthBridge Bank head office"
+              alt="Illustration of the Northbridge demo office"
               width="900"
               height="900"
               /* Reserved before the file loads, so the panel does not reflow

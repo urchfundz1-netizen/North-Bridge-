@@ -3,7 +3,7 @@ import { Card, DefinitionList, PageHeader } from '../../components/ui.jsx';
 import { IconCard } from '../../components/icons.jsx';
 import { useSession } from '../../context/SessionContext.jsx';
 
-const DEMO_CARD = {
+const LINKED_CARD = {
   number: '4242 4242 4242 4242',
   expiry: '12/29',
 };
@@ -25,16 +25,16 @@ export default function LinkCardPage() {
               <IconCard size={20} />
             </span>
             <div className="grow" style={{ minWidth: 0 }}>
-              <div className="strong mono">{DEMO_CARD.number}</div>
-              <div className="text-sm muted truncate">{customer?.fullName ?? 'Demo Cardholder'}</div>
+              <div className="strong mono">{LINKED_CARD.number}</div>
+              <div className="text-sm muted truncate">{customer?.fullName ?? 'Cardholder'}</div>
             </div>
           </div>
 
           <DefinitionList
             items={[
-              { label: 'Name on card', value: customer?.fullName ?? 'Demo Cardholder' },
-              { label: 'Card number', value: <span className="mono">{DEMO_CARD.number}</span> },
-              { label: 'Expiry', value: DEMO_CARD.expiry },
+              { label: 'Name on card', value: customer?.fullName ?? 'Cardholder' },
+              { label: 'Card number', value: <span className="mono">{LINKED_CARD.number}</span> },
+              { label: 'Expiry', value: LINKED_CARD.expiry },
               {
                 label: 'Account number',
                 value: <span className="mono">{customer?.accountNumber ?? '—'}</span>,

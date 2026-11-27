@@ -270,7 +270,7 @@ export default function AdminBanksPage() {
           required
           value={form.name}
           onChange={(event) => setForm((prev) => ({ ...prev, name: event.target.value }))}
-          placeholder="e.g. Northbridge Bank"
+          placeholder="e.g. Northbridge"
         />
         <div className="grid-2">
           <TextField

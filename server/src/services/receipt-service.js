@@ -63,9 +63,9 @@ function buildPayload(transfer, { receiptNumber, issuedAt }) {
     receiptNumber,
     issuedAt,
     bank: {
-      name: getSetting('bank_name', 'Northbridge Bank'),
-      supportEmail: getSetting('support_email', 'support@northbridge.bank'),
-      supportPhone: getSetting('support_phone', '+1 (800) 555-0142'),
+      name: getSetting('bank_name', 'Northbridge'),
+      supportEmail: getSetting('support_email', 'support@northbridge.example'),
+      supportPhone: getSetting('support_phone', '+1 (555) 010-0142'),
     },
     customer: {
       name: transfer.customer_name,

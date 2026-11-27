@@ -1,5 +1,5 @@
 /**
- * Profile: account details, contact details, address, and picture.
+ * Profile: account details, display name and picture.
  *
  * The email is shown read-only. Changing an email needs a re-verification flow
  * this build does not have, so presenting an editable control that silently
@@ -44,16 +44,8 @@ export default function ProfilePage() {
 
   /** Seed the editable form from the loaded profile exactly once. */
   const seed = profile.data?.customer;
-  const address = seed?.address ?? {};
   const values = form ?? {
     fullName: seed?.fullName ?? '',
-    phone: seed?.phone ?? '',
-    addressLine1: address.line1 ?? '',
-    addressLine2: address.line2 ?? '',
-    city: address.city ?? '',
-    stateRegion: address.stateRegion ?? '',
-    postalCode: address.postalCode ?? '',
-    country: address.country ?? '',
   };
 
   const update = (field) => (event) => {
@@ -61,11 +53,7 @@ export default function ProfilePage() {
     setForm((prev) => ({ ...values, ...prev, [field]: event.target.value }));
   };
 
-  const dirty =
-    form !== null &&
-    ['fullName', 'phone', 'addressLine1', 'addressLine2', 'city', 'stateRegion', 'postalCode', 'country'].some(
-      (field) => (form[field] ?? '') !== (values[field] ?? ''),
-    );
+  const dirty = form !== null && form.fullName !== values.fullName;
 
   const submit = async (event) => {
     event.preventDefault();
@@ -169,13 +157,10 @@ export default function ProfilePage() {
                     { label: 'Account type', value: customer.accountType.charAt(0).toUpperCase() + customer.accountType.slice(1) },
                   ]}
                 />
-                <p className="text-xs subtle mt-4">
-                  Account details are managed by your administrator.
-                </p>
               </Card>
 
-              {/* ---- Editable details ---- */}
-              <Card title="Contact and address">
+              {/* ---- Editable display name ---- */}
+              <Card title="Display name">
                 <form onSubmit={submit} noValidate>
                   <TextField
                     label="Full name"
@@ -184,64 +169,6 @@ export default function ProfilePage() {
                     value={values.fullName}
                     onChange={update('fullName')}
                   />
-
-                  <TextField
-                    label="Phone"
-                    type="tel"
-                    required
-                    autoComplete="tel"
-                    inputMode="tel"
-                    value={values.phone}
-                    onChange={update('phone')}
-                  />
-
-                  <TextField
-                    label="Address line 1"
-                    required
-                    autoComplete="address-line1"
-                    value={values.addressLine1}
-                    onChange={update('addressLine1')}
-                  />
-                  <TextField
-                    label="Address line 2"
-                    autoComplete="address-line2"
-                    value={values.addressLine2}
-                    onChange={update('addressLine2')}
-                  />
-
-                  <div className="grid-2">
-                    <TextField
-                      label="City"
-                      required
-                      autoComplete="address-level2"
-                      value={values.city}
-                      onChange={update('city')}
-                    />
-                    <TextField
-                      label="State or region"
-                      required
-                      autoComplete="address-level1"
-                      value={values.stateRegion}
-                      onChange={update('stateRegion')}
-                    />
-                  </div>
-
-                  <div className="grid-2">
-                    <TextField
-                      label="Postal code"
-                      required
-                      autoComplete="postal-code"
-                      value={values.postalCode}
-                      onChange={update('postalCode')}
-                    />
-                    <TextField
-                      label="Country"
-                      required
-                      autoComplete="country-name"
-                      value={values.country}
-                      onChange={update('country')}
-                    />
-                  </div>
 
                   <div className="row gap-2 mt-2">
                     <Button type="submit" variant="primary" loading={saving} disabled={!dirty}>

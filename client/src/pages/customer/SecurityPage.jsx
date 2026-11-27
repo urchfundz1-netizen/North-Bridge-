@@ -107,7 +107,7 @@ export default function SecurityPage() {
               <div className="row gap-2 mt-4">
                 {isFrozen ? (
                   <p className="text-sm muted">
-                    To resume outgoing transfers, ask Northbridge support to lift the freeze.
+                    To resume outgoing demo transfers, ask a Northbridge administrator to lift the freeze.
                   </p>
                 ) : (
                   <Button variant="secondary" onClick={() => setFreezeOpen(true)}>
@@ -118,7 +118,7 @@ export default function SecurityPage() {
 
               {customer?.status === 'locked' || customer?.status === 'disabled' ? (
                 <Alert tone="danger" className="mt-4" title={`Account ${customer.status}`}>
-                  Contact Northbridge support to restore access to your account.
+                  Contact a Northbridge administrator to restore demo access.
                 </Alert>
               ) : null}
             </Card>
@@ -296,7 +296,7 @@ required
         title="Freeze outgoing transfers?"
         confirmLabel="I understand"
         cancelLabel="Cancel"
-        message="Contact Northbridge support to have the freeze lifted. This page cannot change the state of your account."
+        message="Contact a Northbridge administrator to have the freeze lifted. This page cannot change demo account state."
       />
     </AppShell>
   );

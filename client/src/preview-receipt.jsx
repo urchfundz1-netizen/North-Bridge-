@@ -18,7 +18,7 @@ window.print = () => {
 const payload = {
   receiptNumber: 'RCPT-2026-000123',
   issuedAt: '2026-10-23T10:30:00Z',
-  bank: { name: 'Northbridge Bank' },
+  bank: { name: 'Northbridge' },
   transaction: {
     referenceNumber: 'NB-9F3A-8821',
     status: final ? 'approved' : 'pending',

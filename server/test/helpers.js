@@ -25,7 +25,7 @@ process.env.TRANSFER_FEE_CENTS = '150';
 // these, but pinning them keeps `npm run test:unit` usable when the emulators are
 // already running, and guarantees the admin SDK never reaches for real creds.
 process.env.FIRESTORE_EMULATOR_HOST ??= '127.0.0.1:8080';
-process.env.STORAGE_EMULATOR_HOST ??= '127.0.0.1:9199';
+process.env.STORAGE_EMULATOR_HOST ??= 'http://127.0.0.1:9199';
 process.env.FIREBASE_PROJECT_ID = 'northbridge-local';
 process.env.GCLOUD_PROJECT = 'northbridge-local';
 process.env.FIREBASE_STORAGE_BUCKET = 'northbridge-local.appspot.com';
@@ -189,15 +189,7 @@ export class ApiClient {
     const password = overrides.password ?? 'CustomerPass#2024';
     const payload = {
       fullName: 'Ada Lovelace',
-      dateOfBirth: '1990-05-14',
       email: `customer-${randomUUID().slice(0, 8)}@example.com`,
-      phone: '+1 555 0100',
-      addressLine1: '12 Analytical Way',
-      addressLine2: 'Suite 4',
-      city: 'London',
-      stateRegion: 'Greater London',
-      postalCode: 'NW1 6XE',
-      country: 'United Kingdom',
       accountType: 'checking',
       password,
       confirmPassword: password,
@@ -222,7 +214,7 @@ export class ApiClient {
     return response.body;
   }
 
-  async loginAdmin(email = 'admin@northbridge.bank', password = 'AdminPass#2024') {
+  async loginAdmin(email = 'admin@northbridge.example', password = 'AdminPass#2024') {
     const response = await this.post('/api/admin/auth/login', { email, password });
     if (response.status !== 200) {
       throw new Error(`loginAdmin failed: ${response.status} ${JSON.stringify(response.body)}`);
@@ -237,7 +229,7 @@ export class ApiClient {
 
 /** Create an administrator directly, bypassing the login rate limiter. */
 export async function createAdmin({
-  email = `admin-${randomUUID().slice(0, 8)}@northbridge.bank`,
+  email = `admin-${randomUUID().slice(0, 8)}@northbridge.example`,
   password = 'AdminPass#2024',
   role = 'superadmin',
 } = {}) {
@@ -290,15 +282,7 @@ export async function createCustomer({
     txnSet(txn, C.customers, nextId, {
       account_number: accountNumber,
       full_name: fullName,
-      date_of_birth: '1990-01-01',
       email,
-      phone: '+1 555 0100',
-      address_line1: '1 Test Street',
-      address_line2: null,
-      city: 'Testville',
-      state_region: 'TS',
-      postal_code: '00000',
-      country: 'United States',
       account_type: accountType,
       password_hash: passwordHash,
       transfer_pin_hash: transferPinHash,

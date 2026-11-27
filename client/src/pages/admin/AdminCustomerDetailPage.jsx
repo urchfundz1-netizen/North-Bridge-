@@ -231,7 +231,6 @@ export default function AdminCustomerDetailPage() {
                   {customer.email ? (
                     <p className="text-sm mt-1">
                       <a href={`mailto:${customer.email}`}>{customer.email}</a>
-                      {customer.phone ? <span className="subtle"> · {customer.phone}</span> : null}
                     </p>
                   ) : null}
                 </div>
@@ -381,20 +380,6 @@ export default function AdminCustomerDetailPage() {
                   <Card title="Record">
                     <DefinitionList
                       items={[
-                        { label: 'Date of birth', value: formatDateTime(customer.dateOfBirth).split(',')[0] },
-                        {
-                          label: 'Address',
-                          value: [
-                            customer.address?.line1,
-                            customer.address?.line2,
-                            customer.address?.city,
-                            customer.address?.stateRegion,
-                            customer.address?.postalCode,
-                            customer.address?.country,
-                          ]
-                            .filter(Boolean)
-                            .join(', '),
-                        },
                         { label: 'Transfer PIN locked until', value: customer.transferPinLockedUntil ? formatDateTime(customer.transferPinLockedUntil) : '—' },
                         { label: 'Record updated', value: formatDateTime(customer.updatedAt) },
                       ]}

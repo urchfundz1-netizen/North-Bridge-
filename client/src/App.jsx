@@ -39,8 +39,8 @@ const TransfersPage = lazy(() => import('./pages/customer/TransfersPage.jsx'));
 const TransferDetailPage = lazy(() => import('./pages/customer/TransferDetailPage.jsx'));
 const ProfilePage = lazy(() => import('./pages/customer/ProfilePage.jsx'));
 const SecurityPage = lazy(() => import('./pages/customer/SecurityPage.jsx'));
-const LinkCardPage = lazy(() => import('./pages/customer/LinkCardPage.jsx'));
 const PayBillsPage = lazy(() => import('./pages/customer/PayBillsPage.jsx'));
+const LinkCardPage = lazy(() => import('./pages/customer/LinkCardPage.jsx'));
 
 /* ---- Admin ---- */
 const AdminLoginPage = lazy(() => import('./pages/admin/AdminLoginPage.jsx'));
@@ -100,8 +100,8 @@ export default function App() {
             <Route path="/receipts" element={<Navigate to="/transactions?view=receipts" replace />} />
             <Route path="/profile" element={customerOnly(<ProfilePage />)} />
             <Route path="/security" element={customerOnly(<SecurityPage />)} />
-            <Route path="/link-card" element={customerOnly(<LinkCardPage />)} />
             <Route path="/pay-bills" element={customerOnly(<PayBillsPage />)} />
+            <Route path="/card" element={customerOnly(<LinkCardPage />)} />
           </Route>
 
           {/* ================= Admin portal ================= */}

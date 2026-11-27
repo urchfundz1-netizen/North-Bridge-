@@ -15,7 +15,6 @@ import {
   Button,
   Card,
   RadioCardGroup,
-  SelectField,
   TextField,
 } from '../../components/ui.jsx';
 import { adminApi } from '../../api/client.js';
@@ -23,35 +22,9 @@ import { useAction } from '../../lib/hooks.js';
 import { ACCOUNT_TYPE_OPTIONS } from '../../lib/format.js';
 import { IconArrowLeft, IconCheck, IconPlus } from '../../components/icons.jsx';
 
-const COUNTRIES = [
-  'United States',
-  'Canada',
-  'United Kingdom',
-  'Ireland',
-  'Germany',
-  'France',
-  'Spain',
-  'Italy',
-  'Nigeria',
-  'Kenya',
-  'South Africa',
-  'India',
-  'Singapore',
-  'Australia',
-  'New Zealand',
-];
-
 const INITIAL = {
   fullName: '',
-  dateOfBirth: '',
   email: '',
-  phone: '',
-  addressLine1: '',
-  addressLine2: '',
-  city: '',
-  stateRegion: '',
-  postalCode: '',
-  country: 'United States',
   accountType: 'checking',
   password: '',
   transferPin: '',
@@ -88,7 +61,6 @@ export default function AdminNewCustomerPage() {
     const payload = { ...form };
     // Blank PIN means "let the server generate one".
     if (!payload.transferPin.trim()) delete payload.transferPin;
-    if (!payload.addressLine2.trim()) delete payload.addressLine2;
 
     const result = await submit(payload);
     if (!result) return;
@@ -158,7 +130,7 @@ export default function AdminNewCustomerPage() {
         <header className="mb-6">
           <h1 className="text-2xl">Open a customer account</h1>
           <p className="muted mt-1">
-            Record the customer&#39;s details and set their initial sign-in password.
+            Record the customer&#39;s name and email, then set their initial sign-in password.
           </p>
         </header>
 
@@ -168,7 +140,7 @@ export default function AdminNewCustomerPage() {
           <form onSubmit={submitForm} noValidate>
             <div className="card__body">
               <fieldset className="fieldset">
-                <legend className="fieldset__legend">Identity</legend>
+                <legend className="fieldset__legend">Customer</legend>
 
                 <TextField
                   label="Full name"
@@ -177,26 +149,6 @@ export default function AdminNewCustomerPage() {
                   onChange={update('fullName')}
                   error={fieldErrors.fullName}
                 />
-                <div className="grid-2">
-                  <TextField
-                    label="Date of birth"
-                    type="date"
-                    required
-                    value={form.dateOfBirth}
-                    onChange={update('dateOfBirth')}
-                    error={fieldErrors.dateOfBirth}
-                    max={new Date().toISOString().slice(0, 10)}
-                  />
-                  <TextField
-                    label="Phone"
-                    type="tel"
-                    required
-                    inputMode="tel"
-                    value={form.phone}
-                    onChange={update('phone')}
-                    error={fieldErrors.phone}
-                  />
-                </div>
                 <TextField
                   label="Email address"
                   type="email"
@@ -206,57 +158,6 @@ export default function AdminNewCustomerPage() {
                   onChange={update('email')}
                   error={fieldErrors.email}
                 />
-              </fieldset>
-
-              <fieldset className="fieldset">
-                <legend className="fieldset__legend">Address</legend>
-
-                <TextField
-                  label="Address line 1"
-                  required
-                  value={form.addressLine1}
-                  onChange={update('addressLine1')}
-                  error={fieldErrors.addressLine1}
-                />
-                <TextField
-                  label="Address line 2"
-                  value={form.addressLine2}
-                  onChange={update('addressLine2')}
-                  error={fieldErrors.addressLine2}
-                />
-                <div className="grid-2">
-                  <TextField
-                    label="City"
-                    required
-                    value={form.city}
-                    onChange={update('city')}
-                    error={fieldErrors.city}
-                  />
-                  <TextField
-                    label="State or region"
-                    required
-                    value={form.stateRegion}
-                    onChange={update('stateRegion')}
-                    error={fieldErrors.stateRegion}
-                  />
-                </div>
-                <div className="grid-2">
-                  <TextField
-                    label="Postal code"
-                    required
-                    value={form.postalCode}
-                    onChange={update('postalCode')}
-                    error={fieldErrors.postalCode}
-                  />
-                  <SelectField
-                    label="Country"
-                    required
-                    value={form.country}
-                    onChange={update('country')}
-                    options={COUNTRIES.map((country) => ({ value: country, label: country }))}
-                    error={fieldErrors.country}
-                  />
-                </div>
               </fieldset>
 
               <fieldset className="fieldset">

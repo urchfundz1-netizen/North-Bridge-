@@ -51,18 +51,6 @@ export const emailSchema = z
   .max(180, 'Email address is too long.')
   .regex(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, 'Enter a valid email address.');
 
-/** Reject a date of birth that is in the future or implies an age over 120. */
-export const dateOfBirthSchema = z
-  .string()
-  .trim()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, 'Enter your date of birth as YYYY-MM-DD.')
-  .refine((value) => {
-    const date = new Date(`${value}T00:00:00Z`);
-    if (Number.isNaN(date.getTime())) return false;
-    const age = (Date.now() - date.getTime()) / (365.25 * 24 * 3_600 * 1_000);
-    return age >= 18 && age <= 120;
-  }, 'You must be at least 18 years old to open an account.');
-
 export const accountTypeSchema = z.enum(['checking', 'savings', 'premium']);
 export const accountStatusSchema = z.enum(['active', 'locked', 'frozen', 'disabled']);
 export const transferTypeSchema = z.enum(['local', 'international', 'wire']);
@@ -112,15 +100,7 @@ const routingNumberSchema = z.preprocess(
  */
 const registrationShape = {
   fullName: z.string().trim().min(2, 'Enter your full name.').max(120),
-  dateOfBirth: dateOfBirthSchema.optional(),
   email: emailSchema,
-  phone: z.string().trim().max(30).optional(),
-  addressLine1: z.string().trim().max(150).optional(),
-  addressLine2: z.string().trim().max(150).optional(),
-  city: z.string().trim().max(80).optional(),
-  stateRegion: z.string().trim().max(80).optional(),
-  postalCode: z.string().trim().max(20).optional(),
-  country: z.string().trim().max(80).optional(),
   accountType: accountTypeSchema,
   password: passwordSchema,
   confirmPassword: z.string(),
@@ -206,22 +186,10 @@ export const changePinSchema = z.object({
 /* Profile                                                                    */
 /* -------------------------------------------------------------------------- */
 
-const addressFields = {
-  addressLine1: z.string().trim().min(3).max(150),
-  addressLine2: z.string().trim().max(150).nullable().optional(),
-  city: z.string().trim().min(2).max(80),
-  stateRegion: z.string().trim().min(2).max(80),
-  postalCode: z.string().trim().min(3).max(20),
-  country: z.string().trim().min(2).max(80),
-};
-
 export const updateProfileSchema = z
   .object({
     fullName: z.string().trim().min(2).max(120).optional(),
-    phone: z.string().trim().min(7).max(30).optional(),
-    ...addressFields,
   })
-  .partial()
   .refine((data) => Object.keys(data).length > 0, 'No changes were submitted.');
 
 /* -------------------------------------------------------------------------- */
@@ -280,10 +248,7 @@ export const adminCreateCustomerSchema = z
 export const adminUpdateCustomerSchema = z
   .object({
     fullName: z.string().trim().min(2).max(120).optional(),
-    dateOfBirth: dateOfBirthSchema.optional(),
     email: emailSchema.optional(),
-    phone: z.string().trim().min(7).max(30).optional(),
-    ...addressFields,
     accountType: accountTypeSchema.optional(),
     reason: z.string().trim().max(240).optional(),
   })

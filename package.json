@@ -2,7 +2,7 @@
   "name": "northbridge-bank",
   "version": "1.0.0",
   "private": true,
-  "description": "Northbridge Bank - full-stack online banking platform (customer portal + admin panel)",
+  "description": "Northbridge - full-stack banking demo (customer portal + admin panel)",
   "type": "module",
   "workspaces": [
     "server",
@@ -21,6 +21,7 @@
     "seed": "npm --workspace server run seed",
     "seed:admin": "npm --workspace server run seed:admin",
     "migrate:data": "npm --workspace server run migrate:data",
+    "purge:pii": "npm --workspace server run purge:pii --",
     "test": "firebase emulators:exec --only firestore,storage --project northbridge-local \"npm --workspace server run test\"",
     "test:unit": "npm --workspace server run test",
     "smoke": "node scripts/smoke.mjs",

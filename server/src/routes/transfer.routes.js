@@ -120,9 +120,9 @@ router.post(
     // Business rule: only an active account may move money.
     if (customer.status !== 'active') {
       const messages = {
-        locked: 'Your account is locked. Please contact Northbridge support.',
+        locked: 'Your account is locked. Please contact a Northbridge administrator.',
         frozen: 'Your account is frozen. Outgoing transfers are temporarily unavailable.',
-        disabled: 'Your account has been disabled. Please contact Northbridge support.',
+        disabled: 'Your account has been disabled. Please contact a Northbridge administrator.',
       };
       throw forbidden(messages[customer.status] ?? 'This account cannot make transfers.');
     }
