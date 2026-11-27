@@ -13,6 +13,7 @@
  */
 
 import { IconUser } from '../../components/icons.jsx';
+import { Alert } from '../../components/ui.jsx';
 
 export function AuthLayout({ title, subtitle, children, footer, variant, avatar: AvatarIcon }) {
   const dark = variant === 'dark';
@@ -31,6 +32,9 @@ export function AuthLayout({ title, subtitle, children, footer, variant, avatar:
           </div>
 
           <div className="auth-card">
+            <Alert tone="info" title="Demo only">
+              Fictional bank. No real accounts, money or credentials — do not enter real details.
+            </Alert>
             {dark ? (
               <span className="auth-card__avatar" aria-hidden="true">
                 <Avatar size={40} />

@@ -4,9 +4,9 @@
   width="900"
   height="900"
   role="img"
-  aria-label="The NorthBridge Bank head office: a stone banking hall with a clock in its pediment, a colonnade of four columns, a lit entrance and a wide flight of steps"
+  aria-label="Illustration of the fictional Northbridge demo building: a stone hall with a clock, columns and a lit entrance"
 >
-  <title>NorthBridge Bank head office</title>
+  <title>Northbridge demo building illustration</title>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#0d3272" />
@@ -70,7 +70,7 @@
       font-weight="700"
       letter-spacing="5"
       fill="#0b2a5b"
-    >NORTHBRIDGE BANK</text>
+    >NORTHBRIDGE DEMO</text>
 
     <!-- Recessed wall behind the colonnade -->
     <rect x="200" y="540" width="500" height="132" fill="#0e3573" />

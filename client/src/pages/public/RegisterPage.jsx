@@ -83,8 +83,8 @@ export default function RegisterPage() {
       <PublicHeader minimal />
       <main id="main" className="app-main">
         <AuthLayout
-          title="Open your account"
-          subtitle="It takes about two minutes. You will be signed in as soon as it is created."
+          title="Create a demo account"
+          subtitle="Sample accounts, balances and payments — no real money."
         >
           {error ? (
             <Alert tone="danger" title="We could not open your account">
@@ -121,7 +121,7 @@ export default function RegisterPage() {
             </fieldset>
 
             <fieldset className="fieldset">
-              <legend className="fieldset__legend">Account</legend>
+              <legend className="fieldset__legend">Demo account</legend>
 
               <RadioCardGroup
                 legend="Account type"
@@ -151,7 +151,7 @@ export default function RegisterPage() {
                 value={form.password}
                 onChange={update('password')}
                 error={fieldErrors.password}
-                hint="Used to sign in to this portal"
+                hint="Used to sign in to the demo"
               />
 
               <ul className="stack gap-1 mb-4" aria-live="polite">
@@ -198,7 +198,7 @@ export default function RegisterPage() {
                 error={fieldErrors.transferPin ?? mismatches.transferPin}
                 inputClassName="pin-input"
                 placeholder="0000"
-                hint="Required to send money. Must differ from your password."
+                hint="Required for demo payments. Must differ from your password."
               />
 
               <SecretField
@@ -232,9 +232,9 @@ export default function RegisterPage() {
                   onChange={update('acceptTerms')}
                 />
                 <span className="radio-card__body">
-                  <span className="radio-card__title">I accept the account terms</span>
+                  <span className="radio-card__title">I understand this is a demo</span>
                   <span className="radio-card__desc">
-                    I confirm the details above are accurate and accept the account terms.
+                    No real bank account is created and no real money moves.
                   </span>
                 </span>
               </label>
@@ -253,13 +253,13 @@ export default function RegisterPage() {
               loading={pending}
               disabled={!form.acceptTerms}
             >
-              Create account
+              Create demo account
             </Button>
 
           </form>
 
           <p className="text-sm muted mt-6 text-center">
-            Already have an account?{' '}
+            Already have a demo account?{' '}
             <Link to="/login" style={{ fontWeight: 600 }}>
               Sign in
             </Link>
