@@ -21,6 +21,7 @@
     "seed": "npm --workspace server run seed",
     "seed:admin": "npm --workspace server run seed:admin",
     "migrate:data": "npm --workspace server run migrate:data",
+    "db:up": "firebase emulators:start --only firestore,storage --project northbridge-local --import=.firebase/emulator-export --export-on-exit=.firebase/emulator-export",
     "purge:pii": "npm --workspace server run purge:pii --",
     "test": "firebase emulators:exec --only firestore,storage --project northbridge-local \"npm --workspace server run test\"",
     "test:unit": "npm --workspace server run test",
