@@ -46,8 +46,9 @@ const STATUS_TONE = {
 
 export function StatusBadge({ status, label, tone }) {
   const resolved = tone ?? STATUS_TONE[String(status)] ?? 'neutral';
+  const blink = String(status) === 'active' && !label;
   return (
-    <span className={`badge badge--${resolved}`}>
+    <span className={`badge badge--${resolved}${blink ? ' badge--live' : ''}`}>
       <span className="badge__dot" aria-hidden="true" />
       {label ?? humanize(status)}
     </span>

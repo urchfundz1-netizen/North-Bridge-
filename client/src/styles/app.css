@@ -1440,6 +1440,21 @@ a.card-summary__item:focus-visible {
 .badge--danger { background: var(--danger-100); color: var(--danger-700); }
 .badge--gold { background: var(--gold-100); color: var(--gold-500); }
 
+@keyframes badge-dot-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+.badge--live .badge__dot {
+  animation: badge-dot-blink 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge--live .badge__dot {
+    animation: none;
+  }
+}
+
 .badge__dot {
   width: 6px;
   height: 6px;
