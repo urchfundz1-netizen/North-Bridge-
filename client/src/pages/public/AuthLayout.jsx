@@ -13,7 +13,6 @@
  */
 
 import { IconUser } from '../../components/icons.jsx';
-import { Alert } from '../../components/ui.jsx';
 
 export function AuthLayout({ title, subtitle, children, footer, variant, avatar: AvatarIcon }) {
   const dark = variant === 'dark';
@@ -32,9 +31,6 @@ export function AuthLayout({ title, subtitle, children, footer, variant, avatar:
           </div>
 
           <div className="auth-card">
-            <Alert tone="info" title="Demo only">
-              Fictional bank. No real accounts, money or credentials — do not enter real details.
-            </Alert>
             {dark ? (
               <span className="auth-card__avatar" aria-hidden="true">
                 <Avatar size={40} />
@@ -59,7 +55,7 @@ export function AuthLayout({ title, subtitle, children, footer, variant, avatar:
             <img
               className="auth-aside__image"
               src="/bank-head-office.svg"
-              alt="Illustration of the Northbridge demo office"
+              alt="The NorthBridge Bank head office"
               width="900"
               height="900"
               /* Reserved before the file loads, so the panel does not reflow

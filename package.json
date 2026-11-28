@@ -2,7 +2,7 @@
   "name": "northbridge-bank",
   "version": "1.0.0",
   "private": true,
-  "description": "Northbridge - full-stack banking demo (customer portal + admin panel)",
+  "description": "Northbridge - full-stack online banking platform (customer portal + admin panel)",
   "type": "module",
   "workspaces": [
     "server",

@@ -20,7 +20,7 @@ async function bootstrapIndex() {
 
   const app = createApp();
   const server = app.listen(config.port, () => {
-    console.log(`  Northbridge demo API listening on http://localhost:${config.port}`);
+    console.log(`  Northbridge Bank API listening on http://localhost:${config.port}`);
     console.log(`  environment: ${config.env}`);
     console.log(`  client origin: ${config.clientOrigin}`);
   });

@@ -405,7 +405,6 @@ export function PublicHeader({ minimal = false }) {
           </span>
           <span className="brand__text">
             <span className="brand__name">Northbridge</span>
-            <span className="header-badge">Demo</span>
           </span>
         </NavLink>
 
@@ -423,7 +422,7 @@ export function PublicHeader({ minimal = false }) {
               Sign in
             </NavLink>
             <NavLink to="/register" className="btn btn--sm btn--accent site-header__cta">
-              Open demo account
+              Open an account
             </NavLink>
           </div>
         )}

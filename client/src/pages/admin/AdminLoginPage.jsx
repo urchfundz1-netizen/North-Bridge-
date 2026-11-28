@@ -41,7 +41,7 @@ export default function AdminLoginPage() {
       <main id="main" className="app-main">
         <AuthLayout
           title="Admin console"
-          subtitle="Demo admin console"
+          subtitle="Staff access only"
           variant="dark"
           avatar={IconShield}
         >
@@ -88,14 +88,14 @@ export default function AdminLoginPage() {
             />
 
             <Button type="submit" variant="primary" size="lg" className="btn--block" loading={pending} icon={IconLock}>
-              Sign in to demo console
+              Sign in to console
             </Button>
           </form>
 
           <p className="text-sm muted mt-6 text-center">
-            Customer demo?{' '}
+            Are you a customer?{' '}
             <Link to="/login" style={{ fontWeight: 600 }}>
-              Sign in to customer demo
+              Sign in to your account
             </Link>
           </p>
         </AuthLayout>

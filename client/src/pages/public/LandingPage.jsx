@@ -32,16 +32,12 @@ export default function LandingPage() {
               >
                 Explore banking workflows, without the risk.
               </h1>
-              <p style={{ color: 'rgba(255,255,255,0.82)', maxWidth: '52ch', margin: '0.75rem 0 0' }}>
-                Fictional banking demo. No real accounts, money or credentials.
-              </p>
-
               <div className="hero__actions">
                 <LinkButton to="/register" variant="accent" size="lg" icon={IconArrowRight}>
-                  Create a demo account
+                  Create an Account
                 </LinkButton>
                 <LinkButton to="/login" variant="onDark" size="lg">
-                  Sign in to demo
+                  Sign in
                 </LinkButton>
               </div>
             </div>

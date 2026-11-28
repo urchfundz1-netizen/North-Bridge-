@@ -74,7 +74,7 @@ export default function DashboardPage() {
 
         {isBlocked ? (
           <Alert tone="danger" title={`Your account is ${customer.status}`}>
-            {customer.statusReason || 'Contact a Northbridge administrator to restore demo access.'}
+            {customer.statusReason || 'Contact Northbridge support to restore access.'}
           </Alert>
         ) : null}
 
@@ -269,7 +269,7 @@ export default function DashboardPage() {
                               ))}
                             </div>
                             <p className="text-xs subtle mt-4">
-                              Demo funds leave your account only once an administrator approves the transfer. You
+                              Funds leave your account only once Northbridge approves the transfer. You
                               can withdraw a pending transfer at any time before then.
                             </p>
                           </>

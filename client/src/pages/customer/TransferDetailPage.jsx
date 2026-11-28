@@ -31,7 +31,7 @@ const STATUS_EXPLAINER = {
   pending: {
     tone: 'info',
     title: 'Awaiting review',
-    body: 'No demo funds have left your account. An administrator approves every transfer before it settles, and you can withdraw it at any time until then.',
+    body: 'No money has left your account. Northbridge approves every transfer before it settles, and you can withdraw it at any time until then.',
   },
   approved: {
     tone: 'success',

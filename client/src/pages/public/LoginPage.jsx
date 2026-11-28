@@ -50,7 +50,7 @@ export default function LoginPage() {
       <main id="main" className="app-main">
         <AuthLayout
           title="Welcome back"
-          subtitle="Sign in to the Northbridge demo."
+          subtitle="Sign in to your Northbridge account."
           variant="dark"
         >
           {location.state?.expired ? (
@@ -103,7 +103,7 @@ export default function LoginPage() {
               className="btn--block"
               icon={IconShield}
             >
-              Sign in to demo
+              Sign in
             </Button>
           </form>
         </AuthLayout>
