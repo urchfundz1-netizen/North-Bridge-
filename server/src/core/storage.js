@@ -22,8 +22,12 @@ let bucketHandle = null;
 function bucket() {
   if (bucketHandle) return bucketHandle;
   initFirestore(); // guarantees a Firebase app exists before getStorage()
-  const name = config.firebase.storageBucket;
-  bucketHandle = name ? getStorage().bucket(name) : getStorage().bucket();
+  // getStorage().bucket() can only infer the default bucket under ADC. With a
+  // service-account key (local .env, Render) it has no default project bucket,
+  // so derive the conventional <project>.appspot.com name ourselves.
+  const name =
+    config.firebase.storageBucket || `${config.firebase.projectId || 'northbridge-local'}.appspot.com`;
+  bucketHandle = getStorage().bucket(name);
   return bucketHandle;
 }
 

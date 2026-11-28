@@ -53,12 +53,6 @@ export default function LoginPage() {
           subtitle="Sign in to your Northbridge account."
           variant="dark"
         >
-          {location.state?.expired ? (
-            <Alert tone="info" title="Your session expired">
-              For your security you were signed out. Please sign in again.
-            </Alert>
-          ) : null}
-
           {loginError ? (
             <Alert tone="danger" title="We could not sign you in">
               {loginError.message}

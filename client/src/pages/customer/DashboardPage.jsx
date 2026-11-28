@@ -26,6 +26,7 @@ import {
   IconCard,
   IconCheckCircle,
   IconHistory,
+  IconLock,
   IconTransfer,
 } from '../../components/icons.jsx';
 import { customerApi } from '../../api/client.js';
@@ -40,7 +41,7 @@ export default function DashboardPage() {
   // figures visible while collapsed, so a hidden panel never hides the fact
   // that something is waiting.
   const [reviewOpen, setReviewOpen] = useState(false);
-
+  const [accountDetailsOpen, setAccountDetailsOpen] = useState(false);
 
   const summary = useAsync(() => customerApi.summary(), []);
   const customer = summary.data?.customer;
@@ -283,47 +284,71 @@ export default function DashboardPage() {
 
                 {/* ---- Account standing ---- */}
                 <div className="stack gap-5">
-                  <Card title="Account details">
-                    <dl className="datalist">
-                      <div className="datalist__item">
-                        <dt className="datalist__label">Account number</dt>
-                        <dd className="datalist__value mono">{customer.accountNumber}</dd>
-                      </div>
-                      <div className="datalist__item">
-                        <dt className="datalist__label">Account type</dt>
-                        <dd className="datalist__value">{titleCase(customer.accountType)}</dd>
-                      </div>
-                      <div className="datalist__item">
-                        <dt className="datalist__label">Status</dt>
-                        <dd className="datalist__value">
-                          <StatusBadge status={customer.status} />
-                        </dd>
-                      </div>
-                      <div className="datalist__item">
-                        <dt className="datalist__label">Opened</dt>
-                        <dd className="datalist__value">{formatDateTime(customer.createdAt)}</dd>
-                      </div>
-                    </dl>
+                  <Card
+                    title="Account details"
+                    subtitle={
+                      accountDetailsOpen
+                        ? 'Account number, type, status and opening date'
+                        : `${customer.accountNumber} · ${titleCase(customer.accountType)}`
+                    }
+                    toggle={{
+                      expanded: accountDetailsOpen,
+                      onToggle: () => setAccountDetailsOpen((open) => !open),
+                      controls: 'account-details',
+                    }}
+                    bodyClassName={accountDetailsOpen ? '' : 'p0'}
+                  >
+                    {accountDetailsOpen ? (
+                      <dl id="account-details" className="datalist">
+                        <div className="datalist__item">
+                          <dt className="datalist__label">Account number</dt>
+                          <dd className="datalist__value mono">{customer.accountNumber}</dd>
+                        </div>
+                        <div className="datalist__item">
+                          <dt className="datalist__label">Account type</dt>
+                          <dd className="datalist__value">{titleCase(customer.accountType)}</dd>
+                        </div>
+                        <div className="datalist__item">
+                          <dt className="datalist__label">Status</dt>
+                          <dd className="datalist__value">
+                            <StatusBadge status={customer.status} />
+                          </dd>
+                        </div>
+                        <div className="datalist__item">
+                          <dt className="datalist__label">Opened</dt>
+                          <dd className="datalist__value">{formatDateTime(customer.createdAt)}</dd>
+                        </div>
+                      </dl>
+                    ) : null}
                   </Card>
 
                   <Card title="Transfer limits">
-                    <dl className="datalist">
-                      <div className="datalist__item">
-                        <dt className="datalist__label">Minimum</dt>
-                        <dd className="datalist__value">{formatCents(rules?.minTransferCents)}</dd>
+                    <div className="limits-grid">
+                      <div className="limits-grid__item">
+                        <span className="limits-grid__label">Minimum</span>
+                        <span className="limits-grid__value">
+                          {formatCents(rules?.minTransferCents)}
+                        </span>
                       </div>
-                      <div className="datalist__item">
-                        <dt className="datalist__label">Maximum</dt>
-                        <dd className="datalist__value">{formatCents(rules?.maxTransferCents)}</dd>
+                      <div className="limits-grid__item">
+                        <span className="limits-grid__label">Maximum</span>
+                        <span className="limits-grid__value">
+                          {formatCents(rules?.maxTransferCents)}
+                        </span>
                       </div>
-                      <div className="datalist__item">
-                        <dt className="datalist__label">Processing fee</dt>
-                        <dd className="datalist__value">{formatCents(rules?.transferFeeCents)}</dd>
+                      <div className="limits-grid__item">
+                        <span className="limits-grid__label">Processing fee</span>
+                        <span className="limits-grid__value">
+                          {formatCents(rules?.transferFeeCents)}
+                        </span>
                       </div>
-                    </dl>
-                    <p className="text-xs subtle mt-4">
-                      Need to stop outgoing payments? You can{' '}
-                      <Link to="/security">freeze your account</Link> at any time.
+                    </div>
+                    <p className="limits-note">
+                      <IconLock size={14} aria-hidden="true" />
+                      <span>
+                        Need to stop outgoing payments? You can{' '}
+                        <Link to="/security">freeze your account</Link> at any time.
+                      </span>
                     </p>
                   </Card>
 

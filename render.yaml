@@ -35,6 +35,8 @@ services:
         generateValue: true
       - key: FIREBASE_PROJECT_ID
         value: north-bridgebank
+      - key: FIREBASE_STORAGE_BUCKET
+        value: north-bridgebank.appspot.com
       - key: FIREBASE_CLIENT_EMAIL
         sync: false
       - key: FIREBASE_PRIVATE_KEY

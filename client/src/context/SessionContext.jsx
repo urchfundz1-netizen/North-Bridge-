@@ -77,20 +77,17 @@ export function SessionProvider({ actor = 'customer', children }) {
 
   /**
    * Any protected request that answers 401 means the cookie is gone or the
-   * session behind it expired. Clear the in-memory identity and go straight to
-   * the sign-in screen with an explanation; otherwise the app keeps rendering a
-   * signed-in shell around empty data until the next reload.
-   */
+    * session behind it expired. Clear the in-memory identity and go straight to
+    * the sign-in screen; otherwise the app keeps rendering a signed-in shell
+    * around empty data until the next reload.
+    */
   useEffect(() => {
     const handleExpired = (event) => {
       if ((event.detail?.actor ?? 'customer') !== actor) return;
       setCsrfToken(null);
       setState(EMPTY);
       setStatus('ready');
-      navigate(actor === 'admin' ? '/admin/login' : '/login', {
-        replace: true,
-        state: { expired: true },
-      });
+      navigate(actor === 'admin' ? '/admin/login' : '/login', { replace: true });
     };
 
     window.addEventListener('northbridge:session-expired', handleExpired);
