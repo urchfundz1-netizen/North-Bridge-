@@ -1572,21 +1572,17 @@ a.card-summary__item:focus-visible {
   pointer-events: none;
 }
 
-.balance-hero__identity {
-  font-size: var(--text-sm);
-  letter-spacing: 0.01em;
-  opacity: 0.82;
-  margin-top: var(--space-2);
+/* Keep the decorative arc behind every piece of content. */
+.balance-hero > * {
+  position: relative;
+  z-index: 1;
 }
 
-/* Status sits alone in the bottom-right corner of the hero, with no label. A
-   worded label competed with the credited/debited figures above it; the badge
-   colour already carries the meaning. */
-.balance-hero__status {
+.balance-hero__top {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  margin-top: var(--space-5);
+  justify-content: space-between;
+  gap: var(--space-3);
 }
 
 .balance-hero__label {
@@ -1597,13 +1593,28 @@ a.card-summary__item:focus-visible {
   font-weight: 600;
 }
 
+/* The badge sits beside the label so its colour reads as part of the balance
+   heading rather than as an orphaned detail in the corner. */
+.balance-hero__status {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.balance-hero__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
 .balance-hero__amount {
   font-size: var(--text-3xl);
   font-weight: 700;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
-  margin-top: var(--space-1);
 }
 
 @media (min-width: 640px) {
@@ -1612,18 +1623,40 @@ a.card-summary__item:focus-visible {
   }
 }
 
-.balance-hero__meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-6);
-  margin-top: var(--space-4);
+.balance-hero__identity {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  margin-top: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.08);
   font-size: var(--text-sm);
-  opacity: 0.92;
+  letter-spacing: 0.01em;
+}
+
+.balance-hero__meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: var(--space-6);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.08);
+  font-size: var(--text-sm);
 }
 
 .balance-hero__meta-item {
   display: flex;
+  min-width: 0;
   flex-direction: column;
+}
+
+.balance-hero__meta-item + .balance-hero__meta-item {
+  margin-left: var(--space-5);
+  padding-left: var(--space-5);
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .balance-hero__meta-label {
@@ -1634,8 +1667,26 @@ a.card-summary__item:focus-visible {
 }
 
 .balance-hero__meta-value {
-  font-weight: 600;
+  margin-top: var(--space-1);
+  font-size: var(--text-lg);
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .balance-hero__meta {
+    grid-template-columns: 1fr;
+  }
+
+  .balance-hero__meta-item + .balance-hero__meta-item {
+    margin-left: 0;
+    margin-top: var(--space-3);
+    padding-left: 0;
+    padding-top: var(--space-3);
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+  }
 }
 
 /* ==========================================================================
@@ -3123,6 +3174,86 @@ button.stat:hover {
   background: radial-gradient(circle at 20% 20%, rgba(90, 160, 255, 0.18), transparent 55%),
     radial-gradient(circle at 80% 10%, rgba(74, 141, 224, 0.14), transparent 50%);
   pointer-events: none;
+}
+
+/* Video hero: the footage fills the panel, a dark wash keeps the copy legible,
+   and a slow drift adds motion even when the clip itself is static. */
+.hero.hero--video {
+  min-height: min(82vh, 640px);
+  isolation: isolate;
+}
+
+.hero__video-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--navy-900) url('/bank-head-office.svg') center / cover no-repeat;
+}
+
+.hero__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.78;
+  transform: scale(1.04);
+  animation: hero-video-drift 26s ease-in-out infinite alternate;
+}
+
+.hero__video-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+      90deg,
+      rgba(6, 26, 61, 0.9) 0%,
+      rgba(6, 26, 61, 0.66) 55%,
+      rgba(6, 26, 61, 0.42) 100%
+    ),
+    linear-gradient(0deg, rgba(6, 26, 61, 0.72), transparent 60%);
+}
+
+.hero--video .hero__panel {
+  background: rgba(6, 26, 61, 0.45);
+  border-color: rgba(255, 255, 255, 0.22);
+  animation: hero-panel-in 0.7s ease-out both;
+}
+
+@keyframes hero-video-drift {
+  from {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.14) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes hero-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .hero__video {
+    object-position: 58% center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__video {
+    display: none;
+  }
+
+  .hero--video .hero__panel {
+    animation: none;
+  }
 }
 
 .hero__bg {

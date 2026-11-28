@@ -89,9 +89,15 @@ export default function DashboardPage() {
 
               {/* ---- Balance hero ---- */}
               <section className="balance-hero mb-6">
-                <div className="row wrap gap-4" style={{ alignItems: 'flex-start' }}>
+                <div className="balance-hero__top">
+                  <div className="balance-hero__label">Available balance</div>
+                  <div className="balance-hero__status">
+                    <StatusBadge status={customer.status} />
+                  </div>
+                </div>
+
+                <div className="balance-hero__main">
                   <div className="grow">
-                    <div className="balance-hero__label">Available balance</div>
                     <div className="balance-hero__amount">{customer.balanceFormatted}</div>
                     <p className="balance-hero__identity mono">
                       {customer.accountNumber}
@@ -119,10 +125,6 @@ export default function DashboardPage() {
                       {formatCents(summary.data.statement?.debitedCents)}
                     </span>
                   </div>
-                </div>
-
-                <div className="balance-hero__status">
-                  <StatusBadge status={customer.status} />
                 </div>
               </section>
 

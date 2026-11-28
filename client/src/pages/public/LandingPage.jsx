@@ -18,11 +18,21 @@ export default function LandingPage() {
       <PublicHeader />
 
       <main id="main" className="app-main">
-        <section className="hero hero--animated hero--centered">
-          <div className="hero__bg" aria-hidden="true">
-            <span className="hero__bg-orb hero__bg-orb--1" />
-            <span className="hero__bg-orb hero__bg-orb--2" />
-            <span className="hero__bg-orb hero__bg-orb--3" />
+        <section className="hero hero--video hero--centered">
+          <div className="hero__video-bg" aria-hidden="true">
+            <video
+              className="hero__video"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster="/bank-head-office.svg"
+            >
+              <source src="/bank-hero.webm" type="video/webm" />
+              <source src="/bank-hero.mp4" type="video/mp4" />
+            </video>
+            <div className="hero__video-shade" />
           </div>
           <div className="container hero__grid hero__grid--single">
             <div className="hero__panel">
