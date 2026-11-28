@@ -3216,8 +3216,12 @@ button.stat:hover {
   inset: 0;
   z-index: 0;
   overflow: hidden;
-  pointer-events: none;
   background: var(--navy-900) url('/bank-head-office.svg') center / cover no-repeat;
+}
+
+.hero__video,
+.hero__video-shade {
+  pointer-events: none;
 }
 
 .hero__video {
@@ -3240,6 +3244,22 @@ button.stat:hover {
       rgba(6, 26, 61, 0.42) 100%
     ),
     linear-gradient(0deg, rgba(6, 26, 61, 0.72), transparent 60%);
+}
+
+.hero__video-play {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: var(--space-4);
+  transform: translateX(-50%);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: var(--radius-full);
+  background: rgba(6, 26, 61, 0.7);
+  color: var(--white);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .hero--video .hero__panel {
@@ -3272,10 +3292,15 @@ button.stat:hover {
   .hero__video {
     object-position: 58% center;
   }
+
+  .hero__video-shade {
+    background: linear-gradient(180deg, rgba(6, 26, 61, 0.55), rgba(6, 26, 61, 0.82));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__video {
+  .hero__video,
+  .hero__video-play {
     display: none;
   }
 

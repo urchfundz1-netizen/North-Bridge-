@@ -5,11 +5,42 @@
  * behaves identically before and after signing in.
  */
 
+import { useEffect, useRef, useState } from 'react';
 import { PublicHeader } from '../../components/Layout.jsx';
 import { LinkButton } from '../../components/ui.jsx';
 import { IconArrowRight } from '../../components/icons.jsx';
 
 export default function LandingPage() {
+  const videoRef = useRef(null);
+  const [playBlocked, setPlayBlocked] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return undefined;
+
+    // Mobile Safari/Chrome only autoplay inline video when it is explicitly
+    // muted; set the property again in case the browser ignored the markup.
+    video.muted = true;
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', '');
+
+    const attemptPlay = () => {
+      const result = video.play();
+      if (result?.then) {
+        result.then(() => setPlayBlocked(false)).catch(() => setPlayBlocked(true));
+      }
+    };
+
+    attemptPlay();
+    video.addEventListener('loadeddata', attemptPlay);
+    return () => video.removeEventListener('loadeddata', attemptPlay);
+  }, []);
+
+  const startVideo = () => {
+    const result = videoRef.current?.play();
+    if (result?.then) result.then(() => setPlayBlocked(false)).catch(() => {});
+  };
+
   return (
     <div className="app-shell">
       <a className="skip-link" href="#main">
@@ -19,20 +50,26 @@ export default function LandingPage() {
 
       <main id="main" className="app-main">
         <section className="hero hero--video hero--centered">
-          <div className="hero__video-bg" aria-hidden="true">
+          <div className="hero__video-bg">
             <video
+              ref={videoRef}
               className="hero__video"
               autoPlay
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="auto"
               poster="/bank-head-office.svg"
+              aria-hidden="true"
             >
-              <source src="/bank-hero.webm" type="video/webm" />
               <source src="/bank-hero.mp4" type="video/mp4" />
             </video>
-            <div className="hero__video-shade" />
+            <div className="hero__video-shade" aria-hidden="true" />
+            {playBlocked ? (
+              <button type="button" className="hero__video-play" onClick={startVideo}>
+                Tap to play video
+              </button>
+            ) : null}
           </div>
           <div className="container hero__grid hero__grid--single">
             <div className="hero__panel">
